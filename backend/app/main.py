@@ -191,6 +191,15 @@ def seed(db):
             db.add(o)
         db.commit()
 
+@app.get("/")
+def root():
+    return {
+        "name": "Saffron & Stone Restaurant API",
+        "status": "ok",
+        "health": "/api/health",
+        "docs": "/docs",
+    }
+
 @app.get("/api/health")
 def health(): return {"status":"ok","database": "connected"}
 @app.post("/api/auth/login")
