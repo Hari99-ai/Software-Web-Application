@@ -133,6 +133,3 @@ Open port 8080. Before public use, set a durable PostgreSQL `DATABASE_URL`, conf
 - Image upload is not implemented; the menu uses tasteful food illustrations as local placeholders.
 - Tax rates are configurable at checkout and default GST in settings is exposed; order-level tax rates are not separately recorded in the order schema.
 - PostgreSQL is supported through SQLAlchemy URL configuration but deployment-specific migrations are not yet included; schema initialization currently uses `create_all`.
-
-#   S o f t w a r e - W e b - A p p l i c a t i o n  
- 
