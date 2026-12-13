@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in your deployment environment}
+      DATABASE_URL: sqlite:////data/restaurant.db
+      CORS_ORIGINS: http://localhost:8080
+    volumes:
+      - restaurant_data:/data
+    restart: unless-stopped
+  frontend:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+volumes:
+  restaurant_data:
