@@ -16,7 +16,8 @@ from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, Numeric, St
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship, sessionmaker
 
 BASE = Path(__file__).resolve().parents[1]
-DB_URL = os.getenv("DATABASE_URL", f"sqlite:///{BASE / 'restaurant.db'}")
+DEFAULT_DB_PATH = Path("/tmp/restaurant.db") if os.getenv("VERCEL") else BASE / "restaurant.db"
+DB_URL = os.getenv("DATABASE_URL", f"sqlite:///{DEFAULT_DB_PATH}")
 engine = create_engine(DB_URL, connect_args={"check_same_thread": False} if DB_URL.startswith("sqlite") else {})
 SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
 SECRET = os.getenv("JWT_SECRET", "dev-only-change-this-secret-before-deployment")
